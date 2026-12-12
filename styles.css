@@ -7,8 +7,12 @@
 .today-calendar-card{margin-top:17px;padding:20px 23px}
 .today-calendar-heading{display:flex;align-items:center;justify-content:space-between;gap:14px}
 .today-calendar-heading>div{display:flex;align-items:center;gap:12px;min-width:0}
+.today-calendar-heading .agenda-controls{gap:7px}
 .today-calendar-heading .heading-copy h2{font:700 15px Manrope,sans-serif;margin:0}
 .today-calendar-heading .heading-copy p{margin:5px 0 0;color:#929a93;font-size:11px}
+.today-calendar-card{touch-action:pan-y}
+.agenda-controls{display:flex;align-items:center;gap:7px;flex:none}
+.agenda-controls .calendar-arrow{flex:none}
 .calendar-connect-button{min-height:40px;white-space:nowrap;font-size:11px}
 .calendar-connection-status{margin:17px 0 0;color:#8b948d;font-size:12px}
 .today-event-list{margin-top:7px}
@@ -20,5 +24,5 @@
 .agenda-empty{padding:16px 0 4px;color:#8b948d;font-size:12px}
 .setup-copy{color:#78827a;font-size:12px;line-height:1.6;margin:0 0 12px}
 .setup-copy strong{color:#465248;font-weight:600}
-@media(max-width:640px){.today-calendar-card{padding:17px;margin-top:12px}.today-calendar-heading{align-items:flex-start;flex-direction:column}.today-calendar-heading>div{width:100%}.calendar-connect-button{width:100%;height:40px}.calendar-connection-status{margin-top:13px}.today-event{grid-template-columns:76px 1fr;gap:10px;padding:13px 1px}.event-time{font-size:11px}.event-details strong{font-size:12px}}
+@media(max-width:640px){.today-calendar-card{padding:17px;margin-top:12px}.today-calendar-heading{align-items:flex-start;flex-direction:column}.today-calendar-heading>div{width:100%}.agenda-controls{width:100%;gap:8px}.agenda-controls .calendar-connect-button{flex:1;width:auto;height:40px}.calendar-connection-status{margin-top:13px}.today-event{grid-template-columns:76px 1fr;gap:10px;padding:13px 1px}.event-time{font-size:11px}.event-details strong{font-size:12px}}
 
