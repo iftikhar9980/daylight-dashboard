@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f4">
+  <title>Daylight — Personal Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#dashboard" aria-label="Daylight dashboard"><span class="brand-mark">✳</span><span>daylight<span class="brand-dot">.</span></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="nav" aria-label="Main navigation">
+        <button class="nav-link active" data-view="dashboard"><span>◫</span> Overview</button>
+        <button class="nav-link" data-view="tasks"><span>☑</span> My tasks <b id="task-count">0</b></button>
+        <button class="nav-link" data-view="notes"><span>▤</span> Notes</button>
+        <button class="nav-link" data-view="calendar"><span>▦</span> Calendar</button>
+      </nav>
+      <div class="sidebar-bottom"><div class="avatar">Y</div><div><strong>Your space</strong><small>Just for you</small></div><span class="more">•••</span></div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar"><div class="breadcrumb">Workspace <span>/</span> <strong id="crumb">Overview</strong></div><div class="top-date" id="top-date"></div></header>
+      <div class="content">
+        <section class="view active" id="view-dashboard">
+          <div class="welcome-row"><div><p class="eyebrow" id="long-date"></p><h1>Good day<span class="wave"> ✦</span></h1><p class="subheading">A little progress each day adds up.</p></div><button class="primary-button" data-open="task-modal">＋ <span>New task</span></button></div>
+          <div class="dashboard-grid">
+            <article class="card prayer-card"><div class="card-heading"><div><span class="icon-bubble green">☾</span><div class="heading-copy"><h2>Prayer times</h2><p id="location-label">Today · local time</p></div></div><div class="location-actions"><button class="text-button" id="choose-location">Choose city</button><button class="text-button" id="refresh-location">Use my location</button></div></div><div class="prayer-status" id="prayer-status">Allow location access or choose a city to see today’s prayer times.</div><div class="prayer-list" id="prayer-list"></div><div class="prayer-foot">Times provided by <a href="https://aladhan.com/prayer-times-api" target="_blank" rel="noreferrer">AlAdhan</a> · Verify with your local mosque</div></article>
+            <article class="card focus-card"><div class="card-heading"><div><span class="icon-bubble lavender">✧</span><div class="heading-copy"><h2>Today at a glance</h2><p>Your personal rhythm</p></div></div></div><div class="metric"><div class="metric-number" id="open-tasks">0</div><div class="metric-caption">tasks to focus on</div></div><div class="focus-divider"></div><div class="mini-note"><span class="mini-icon">✎</span><div><strong id="note-summary">Your ideas, in one place</strong><small id="note-count">Create a note whenever inspiration strikes.</small></div><button class="arrow-button" data-view="notes" aria-label="Open notes">↗</button></div></article>
+          </div>
+          <div class="section-title"><div><h2>Coming up</h2><p>Your reminders and plans</p></div><button class="text-button" data-view="calendar">View calendar ↗</button></div>
+          <article class="card upcoming-card"><div id="upcoming-list" class="upcoming-list"></div><div class="empty-state" id="upcoming-empty"><span>☼</span><strong>A little breathing room</strong><p>No reminders coming up. Add one whenever you need it.</p><button class="soft-button" data-open="reminder-modal">＋ Add a reminder</button></div></article>
+        </section>
+
+        <section class="view" id="view-tasks"><div class="page-heading"><div><p class="eyebrow">MAKE SPACE FOR WHAT MATTERS</p><h1>My tasks</h1><p class="subheading">Keep your next steps clear and manageable.</p></div><button class="primary-button" data-open="task-modal">＋ <span>New task</span></button></div><article class="card list-card"><div class="list-toolbar"><div><h2>Your list</h2><p id="task-caption">A fresh start.</p></div><button class="text-button" id="clear-completed">Clear completed</button></div><div id="task-list"></div></article></section>
+
+        <section class="view" id="view-notes"><div class="page-heading"><div><p class="eyebrow">THOUGHTS, IDEAS &amp; PLANS</p><h1>Notes</h1><p class="subheading">A quiet place to collect your thoughts.</p></div><button class="primary-button" id="new-note">＋ <span>New note</span></button></div><div class="notes-layout"><article class="card notes-list-card"><div class="list-toolbar"><div><h2>All notes</h2><p id="notes-caption">Saved only in this browser</p></div></div><div id="notes-list"></div></article><article class="card editor-card" id="editor-card"><div class="editor-empty"><span>✎</span><strong>Start with a thought</strong><p>Create a new note, or choose one from your list.</p></div><div class="editor-content hidden"><input id="note-title" class="note-title-input" maxlength="90" placeholder="Untitled note" aria-label="Note title"><textarea id="note-body" placeholder="Write whatever is on your mind…" aria-label="Note content"></textarea><div class="editor-footer"><span id="save-status">Saved locally</span><button class="danger-text" id="delete-note">Delete note</button></div></div></article></div></section>
+
+        <section class="view" id="view-calendar"><div class="page-heading"><div><p class="eyebrow">MAKE TIME FOR IT</p><h1>Calendar</h1><p class="subheading">A simple view of the things you want to remember.</p></div><button class="primary-button" data-open="reminder-modal">＋ <span>New reminder</span></button></div><article class="card calendar-card"><div class="calendar-header"><button class="calendar-arrow" id="prev-month" aria-label="Previous month">‹</button><h2 id="month-label"></h2><button class="calendar-arrow" id="next-month" aria-label="Next month">›</button><button class="text-button today-button" id="go-today">Today</button></div><div class="calendar-grid" id="calendar-grid"></div><div class="calendar-legend"><span><i></i> Reminder</span><span id="selected-date-label"></span><button class="text-button" id="add-selected-reminder">＋ Add reminder</button></div><div class="selected-reminders" id="selected-reminders"></div></article></section>
+      </div>
+    </main>
+  </div>
+
+  <dialog id="task-modal" class="modal"><form method="dialog" class="modal-card" id="task-form"><button class="modal-close" aria-label="Close">×</button><p class="eyebrow">ONE STEP AT A TIME</p><h2>Add a task</h2><label for="task-input">What would you like to do?</label><input id="task-input" maxlength="120" required placeholder="e.g. Take a short walk"><div class="modal-actions"><button class="soft-button cancel-modal">Cancel</button><button class="primary-button">Add task</button></div></form></dialog>
+  <dialog id="reminder-modal" class="modal"><form method="dialog" class="modal-card" id="reminder-form"><button class="modal-close" aria-label="Close">×</button><p class="eyebrow">DON’T LET IT SLIP AWAY</p><h2>Add a reminder</h2><label for="reminder-input">What should you remember?</label><input id="reminder-input" maxlength="120" required placeholder="e.g. Call the dentist"><label for="reminder-date">When?</label><input id="reminder-date" type="date" required><div class="modal-actions"><button class="soft-button cancel-modal">Cancel</button><button class="primary-button">Save reminder</button></div></form></dialog>
+  <dialog id="location-modal" class="modal"><form method="dialog" class="modal-card" id="location-form"><button class="modal-close" aria-label="Close">×</button><p class="eyebrow">PRAYER TIMES LOCATION</p><h2>Choose a city</h2><label for="city-input">City</label><input id="city-input" maxlength="80" required placeholder="e.g. Edmonton"><label for="country-input">Country</label><input id="country-input" maxlength="80" required placeholder="e.g. Canada"><div class="modal-actions"><button class="soft-button cancel-modal">Cancel</button><button class="primary-button">Show prayer times</button></div></form></dialog>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
+
