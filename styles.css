@@ -25,4 +25,5 @@
 .setup-copy{color:#78827a;font-size:12px;line-height:1.6;margin:0 0 12px}
 .setup-copy strong{color:#465248;font-weight:600}
 @media(max-width:640px){.today-calendar-card{padding:17px;margin-top:12px}.today-calendar-heading{align-items:flex-start;flex-direction:column}.today-calendar-heading>div{width:100%}.agenda-controls{width:100%;gap:8px}.agenda-controls .calendar-connect-button{flex:1;width:auto;height:40px}.calendar-connection-status{margin-top:13px}.today-event{grid-template-columns:76px 1fr;gap:10px;padding:13px 1px}.event-time{font-size:11px}.event-details strong{font-size:12px}}
+.event-pill.google-event-pill{background:#eaf0fb;color:#4567a2}.google-calendar-row{background:#f8faff}.google-legend i{background:#6b87c5!important}
 
