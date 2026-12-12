@@ -30,9 +30,9 @@
             <article class="card prayer-card"><div class="card-heading"><div><span class="icon-bubble green">☾</span><div class="heading-copy"><h2>Prayer times</h2><p id="location-label">Today · local time</p></div></div><div class="location-actions"><button class="text-button" id="choose-location">Choose city</button><button class="text-button" id="refresh-location">Use my location</button></div></div><div class="prayer-status" id="prayer-status">Allow location access or choose a city to see today’s prayer times.</div><div class="prayer-list" id="prayer-list"></div><div class="prayer-foot">Times provided by <a href="https://aladhan.com/prayer-times-api" target="_blank" rel="noreferrer">AlAdhan</a> · Verify with your local mosque</div></article>
           </div>
           <article class="card today-calendar-card">
-            <div class="today-calendar-heading"><div><span class="icon-bubble lavender">▦</span><div class="heading-copy"><h2>Today’s calendar</h2><p id="today-calendar-date"></p></div></div><button class="primary-button calendar-connect-button" id="connect-calendar">Connect Google Calendar</button></div>
+            <div class="today-calendar-heading"><div><span class="icon-bubble lavender">▦</span><div class="heading-copy"><h2 id="agenda-day-title">Today</h2><p id="today-calendar-date"></p></div></div><div class="agenda-controls"><button class="calendar-arrow" id="agenda-previous" aria-label="Previous day">‹</button><button class="calendar-arrow" id="agenda-next" aria-label="Next day">›</button><button class="primary-button calendar-connect-button" id="connect-calendar">Connect Google Calendar</button></div></div>
             <p class="calendar-connection-status" id="calendar-status" role="status">Connect your Google Calendar to see today’s events here.</p>
-            <div class="today-event-list" id="today-events"></div>
+            <div class="today-event-list" id="today-events" aria-live="polite"></div>
           </article>
         </section>
 
