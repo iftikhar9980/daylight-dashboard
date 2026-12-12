@@ -4,9 +4,9 @@ A lightweight personal dashboard built with plain HTML, CSS, and JavaScript. It 
 
 ## Files
 
-- `index.html` contains the page structure and the four dashboard views.
+- `index.html` contains the page structure and dashboard views, including today's calendar agenda.
 - `styles.css` controls the colors, layout, and responsive behavior for phones and desktop screens.
-- `app.js` handles navigation, tasks, notes, reminders, local saving, and prayer-time lookup.
+- `app.js` handles navigation, tasks, notes, reminders, local saving, prayer-time lookup, and read-only Google Calendar access.
 
 ## Run it
 
@@ -25,6 +25,12 @@ This uses Python's built-in web server; it does not install anything or publish 
 ## Your data
 
 Tasks, notes, reminders, and your chosen prayer-times city are saved in this browser's local storage. They remain after closing and reopening the app in the same browser. They are not synced to another device, and clearing the browser's site data will remove them. Choose **Choose city** to enter a city and country, or **Use my location** to switch back to device location. Prayer times are fetched from AlAdhan; coordinates are sent when using device location, while city and country are sent when using a manually selected city.
+
+## Google Calendar
+
+The dashboard requests read-only access to events on your primary calendar. It fetches today's events directly from Google in the browser; event details and the short-lived access token are not saved by the dashboard. The OAuth client ID is saved only in this browser, so enter it again on another device. The access token is held in memory and you may need to reconnect after reopening the page.
+
+To set it up, create a Google Cloud project, enable the Google Calendar API, configure the OAuth consent screen for your Google account, and create an OAuth client ID for a web application. Add `https://iftikhar9980.github.io` as an authorized JavaScript origin. Do not put a client secret in this static site. On the dashboard, tap **Connect Google Calendar**, enter the client ID, and approve the read-only calendar access prompt.
 
 ## Beginner note
 
