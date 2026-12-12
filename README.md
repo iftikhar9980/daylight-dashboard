@@ -28,7 +28,7 @@ Tasks, notes, reminders, and your chosen prayer-times city are saved in this bro
 
 ## Google Calendar
 
-The dashboard requests read-only access to events on your primary calendar. It fetches today's events directly from Google in the browser; event details and the short-lived access token are not saved by the dashboard. The OAuth client ID is saved only in this browser, so enter it again on another device. The access token is held in memory and you may need to reconnect after reopening the page.
+The dashboard requests read-only access to events on your primary calendar. It fetches the selected day's events directly from Google in the browser; swipe right for the next day or left for the previous day, or use the arrow buttons. Event details and the short-lived access token are not saved by the dashboard. The OAuth client ID is saved only in this browser, so enter it again on another device. The access token is held in memory and you may need to reconnect after reopening the page.
 
 To set it up, create a Google Cloud project, enable the Google Calendar API, configure the OAuth consent screen for your Google account, and create an OAuth client ID for a web application. Add `https://iftikhar9980.github.io` as an authorized JavaScript origin. Do not put a client secret in this static site. On the dashboard, tap **Connect Google Calendar**, enter the client ID, and approve the read-only calendar access prompt.
 
